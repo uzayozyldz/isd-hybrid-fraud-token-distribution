@@ -1,0 +1,12 @@
+node_modules/
+artifacts/
+cache/
+coverage/
+typechain-types/
+.env
+*.log
+tmp/
+output/presentation/*.png
+output/presentation/*.webp
+output/presentation/*.layout.json
+output/presentation/*.inspect.ndjson

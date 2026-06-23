@@ -1,0 +1,8 @@
+[build]
+  command = "npm run mobile:build"
+  publish = "web3"
+
+[[redirects]]
+  from = "/"
+  to = "/wallet.html"
+  status = 200

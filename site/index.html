@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b0e" />
+    <title>Uzay ISD - Verified on Sepolia</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="signalField" aria-hidden="true"></canvas>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Uzay ISD home">
+          <span class="brand-mark" aria-hidden="true">U</span>
+          <span>UZAY <b>/ ISD</b></span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="#protocol">Protocol</a>
+          <a href="#airdrop">Airdrop</a>
+          <a href="#proof">Proof</a>
+        </nav>
+        <a class="top-proof" href="https://sepolia.etherscan.io/address/0xba2B340C4E0489B656ae4cF81bd8758579f2B1d5#code" target="_blank" rel="noreferrer">View Sepolia</a>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero-media" aria-hidden="true"></div>
+          <div class="hero-frame hero-frame-one" aria-hidden="true"></div>
+          <div class="hero-frame hero-frame-two" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> SEPOLIA // VERIFIED DEPLOYMENT</p>
+            <h1 id="heroTitle" class="glitch" data-text="UZAY">UZAY <span>ISD</span></h1>
+            <p class="hero-lede">A fixed-supply token protocol for transparent transfers, scheduled distribution, and visible proof.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#proof">Inspect the proof</a>
+              <a class="button quiet" href="#protocol">Enter protocol</a>
+            </div>
+            <dl class="hero-readout">
+              <div><dt>Supply</dt><dd>1,000,000</dd></div>
+              <div><dt>Decimals</dt><dd>0</dd></div>
+              <div><dt>Fee route</dt><dd>10% / Admin</dd></div>
+            </dl>
+          </div>
+          <a class="scroll-cue" href="#protocol"><span></span> Scroll to examine</a>
+        </section>
+
+        <section id="protocol" class="section protocol-section">
+          <div class="section-index">01 / PROTOCOL</div>
+          <div class="section-heading reveal">
+            <p class="eyebrow">READ THE MECHANISM</p>
+            <h2>Value with a visible rulebook.</h2>
+            <p>Uzay ISD is a zero-decimal ERC-20 deployed on Ethereum Sepolia. Supply is created once, burn remains available, and every important action stays inspectable on-chain.</p>
+          </div>
+          <div class="protocol-grid reveal">
+            <article>
+              <span class="feature-code">01</span>
+              <h3>Fixed at genesis</h3>
+              <p>Exactly 1,000,000 ISD. No public mint function exists after deployment.</p>
+            </article>
+            <article>
+              <span class="feature-code">02</span>
+              <h3>Whole-token logic</h3>
+              <p>ISD uses zero decimals. Transfers and tax calculations stay in whole units.</p>
+            </article>
+            <article>
+              <span class="feature-code">03</span>
+              <h3>Burnable by design</h3>
+              <p>Holders can reduce supply through the ERC-20 burn function. No replacement supply is created.</p>
+            </article>
+            <article>
+              <span class="feature-code">04</span>
+              <h3>Owner-controlled rules</h3>
+              <p>The owner can manage the fee recipient and airdrop exemptions through transparent contract calls.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section transfer-section" aria-labelledby="transferTitle">
+          <div class="section-index">02 / LIVE TRANSFER LOGIC</div>
+          <div class="transfer-heading reveal">
+            <p class="eyebrow">EXECUTED ON SEPOLIA</p>
+            <h2 id="transferTitle">One transfer. Two destinations.</h2>
+          </div>
+          <div class="transfer-flow reveal">
+            <div class="flow-source">
+              <span class="micro-label">CUSTOMER 01</span>
+              <strong>100 ISD</strong>
+              <small>transfer initiated</small>
+            </div>
+            <div class="flow-route" aria-hidden="true"><i></i><i></i></div>
+            <div class="flow-result receiver">
+              <span class="micro-label">CUSTOMER 02</span>
+              <strong>90 ISD</strong>
+              <small>received</small>
+            </div>
+            <div class="flow-result admin">
+              <span class="micro-label">ADMIN</span>
+              <strong>10 ISD</strong>
+              <small>automatic fee</small>
+            </div>
+          </div>
+          <p class="transfer-note reveal">Customer-to-customer transfers use whole multiples of 10 ISD, preserving an exact 10% fee without fractional token units.</p>
+        </section>
+
+        <section id="airdrop" class="section airdrop-section">
+          <div class="section-index">03 / AIRDROP VAULT</div>
+          <div class="airdrop-layout">
+            <div class="section-heading reveal">
+              <p class="eyebrow">12 MONTH DISTRIBUTION</p>
+              <h2>600,000 ISD is locked into a visible schedule.</h2>
+              <p>The vault pays only the configured wallet list, only when the owner triggers it on the 15th, and never twice for the same month.</p>
+              <div class="vault-readout">
+                <span>Vault allocation</span>
+                <strong>60%</strong>
+                <span>12 x 50,000 ISD</span>
+              </div>
+            </div>
+            <div class="month-list reveal" aria-label="Airdrop schedule">
+              <div class="month-row active"><span>01</span><b>MONTH 01</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>02</span><b>MONTH 02</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>03</span><b>MONTH 03</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>04</span><b>MONTH 04</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>05</span><b>MONTH 05</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>06</span><b>MONTH 06</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>07</span><b>MONTH 07</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>08</span><b>MONTH 08</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>09</span><b>MONTH 09</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>10</span><b>MONTH 10</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>11</span><b>MONTH 11</b><em>50,000 ISD</em></div>
+              <div class="month-row"><span>12</span><b>MONTH 12</b><em>50,000 ISD</em></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section telemetry-section" aria-labelledby="fraudTitle">
+          <div class="section-index">04 / WEB2 TELEMETRY</div>
+          <div class="telemetry-grid">
+            <div class="section-heading reveal">
+              <p class="eyebrow">IN-MEMORY FRAUD WINDOW</p>
+              <h2 id="fraudTitle">A 24-hour signal, held in memory.</h2>
+              <p>The Web2 layer tracks customer activity in a rolling 24-hour window. As old events expire, the counter naturally decreases again.</p>
+            </div>
+            <div class="fraud-console reveal">
+              <div class="console-top"><span>customer / MUSTERI-1001</span><i id="riskDot"></i></div>
+              <div class="counter-line"><b id="fraudCount">0</b><span>events / last 24h</span></div>
+              <div class="risk-line"><span>risk state</span><strong id="riskLabel">CLEAR</strong></div>
+              <button id="fraudTrigger" type="button">Record simulated event</button>
+              <p id="fraudLog">Waiting for a transaction signal.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="proof" class="section proof-section">
+          <div class="section-index">05 / ON-CHAIN PROOF</div>
+          <div class="section-heading reveal">
+            <p class="eyebrow">PUBLIC, VERIFIED, INSPECTABLE</p>
+            <h2>No hidden logic. Only addresses.</h2>
+          </div>
+          <div class="proof-grid reveal">
+            <article class="address-entry">
+              <div><span class="micro-label">UZAY TOKEN / VERIFIED</span><h3>ERC-20 contract</h3></div>
+              <code>0xba2B340C4E0489B656ae4cF81bd8758579f2B1d5</code>
+              <div class="address-actions">
+                <button class="copy-button" data-copy="0xba2B340C4E0489B656ae4cF81bd8758579f2B1d5" type="button">Copy address</button>
+                <a href="https://sepolia.etherscan.io/address/0xba2B340C4E0489B656ae4cF81bd8758579f2B1d5#code" target="_blank" rel="noreferrer">Open Etherscan</a>
+              </div>
+            </article>
+            <article class="address-entry">
+              <div><span class="micro-label">SCHEDULED DISTRIBUTION</span><h3>Airdrop vault</h3></div>
+              <code>0xaAd1Cc4D45631cf47f8913211016D35e2de56656</code>
+              <div class="address-actions">
+                <button class="copy-button" data-copy="0xaAd1Cc4D45631cf47f8913211016D35e2de56656" type="button">Copy address</button>
+                <a href="https://sepolia.etherscan.io/address/0xaAd1Cc4D45631cf47f8913211016D35e2de56656#code" target="_blank" rel="noreferrer">Open Etherscan</a>
+              </div>
+            </article>
+          </div>
+          <div class="proof-closing reveal">
+            <p>"I do not only write code. I deploy it, verify it, and make its rules visible on-chain."</p>
+            <a class="button primary" href="https://sepolia.etherscan.io/token/0xba2B340C4E0489B656ae4cF81bd8758579f2B1d5" target="_blank" rel="noreferrer">Open live token</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>UZAY / ISD</span>
+        <span>SEPOLIA TESTNET</span>
+        <span>2026</span>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1020" />
+    <meta name="description" content="ISD Sepolia token wallet and airdrop mobile application." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.webmanifest?v=6" />
+    <link rel="stylesheet" href="/mobile.css?v=6" />
+    <title>ISD · Wallet</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <section id="connectScreen" class="connect-screen" aria-labelledby="connectTitle">
+        <div class="top-status"><span class="status-dot"></span> Sepolia test ağı etkin</div>
+        <div class="connect-intro">
+          <div class="brand-lockup">
+            <span class="isd-mark isd-mark-large" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>ISD</span>
+          </div>
+          <p class="eyebrow">UZAY TOKEN PROTOCOL</p>
+          <h1 id="connectTitle">Zincir üstü varlıklarını<br /><em>tek yerde yönet.</em></h1>
+          <p class="intro-copy">ISD bakiyeni görüntüle, aylık dağıtım durumunu izle ve Sepolia üzerinde güvenle transfer yap.</p>
+        </div>
+
+        <div class="connect-card glass-card">
+          <div class="connect-card-head">
+            <span class="card-icon wallet-icon" aria-hidden="true"></span>
+            <div>
+              <p class="card-kicker">CÜZDAN BAĞLANTISI</p>
+              <strong>Başlamaya hazır mısın?</strong>
+            </div>
+          </div>
+          <button id="connectButton" class="button button-primary button-full" type="button">
+            <span class="button-wallet-icon" aria-hidden="true"></span>
+            Cüzdanı bağla
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <button id="previewButton" class="text-button" type="button">Ön izleme modunu aç</button>
+          <p class="connect-help">MetaMask veya Trust Wallet ile bağlan. Mobilde uygulama içi tarayıcıyı kullanabilirsin.</p>
+        </div>
+
+        <div class="connect-footer">
+          <span><i class="secure-dot"></i> Non-custodial</span>
+          <a href="https://sepolia.etherscan.io/address/0xba2B340C4E0489B656ae4cF81bd8758579f2B1d5#code" target="_blank" rel="noreferrer">Doğrulanmış kontrat ↗</a>
+        </div>
+      </section>
+
+      <section id="walletScreen" class="wallet-screen is-hidden" aria-live="polite">
+        <header class="app-header">
+          <button id="brandHome" class="brand-lockup brand-button" type="button" aria-label="Ana panele dön">
+            <span class="isd-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>ISD</span>
+          </button>
+          <div class="header-actions">
+            <span class="network-pill"><i></i> Sepolia</span>
+            <button id="accountButton" class="account-orb" type="button" aria-label="Cüzdan adresini kopyala">--</button>
+          </div>
+        </header>
+
+        <div id="demoBanner" class="demo-banner is-hidden"><span>ÖN İZLEME</span><p>Salt-okunur demo hesabı görüntüleniyor.</p><button id="exitPreviewButton" type="button">Çık</button></div>
+
+        <div class="views">
+          <section id="dashboardView" class="view is-active" aria-labelledby="dashboardTitle">
+            <div class="view-heading">
+              <p class="eyebrow">PORTFÖYÜN</p>
+              <h2 id="dashboardTitle">Hoş geldin, <span id="walletAlias">yatırımcı</span><span class="wave">✦</span></h2>
+            </div>
+
+            <article class="balance-card">
+              <div class="balance-card-glow"></div>
+              <div class="balance-card-top">
+                <div><span class="mini-logo">I</span><span>Toplam ISD bakiyesi</span></div>
+                <button id="refreshButton" class="round-icon-button" type="button" aria-label="Bakiyeleri yenile">↻</button>
+              </div>
+              <strong id="isdBalance" class="balance-number">— <small>ISD</small></strong>
+              <div class="balance-card-bottom"><span id="balanceValue">Sepolia üzerinde canlı veri</span><span class="balance-live"><i></i> CANLI</span></div>
+            </article>
+
+            <div class="quick-actions" aria-label="Hızlı işlemler">
+              <button class="quick-action" type="button" data-go="transfer"><span class="quick-icon send-icon">↗</span><b>Gönder</b><small>ISD transferi</small></button>
+              <button class="quick-action" type="button" data-go="claim"><span class="quick-icon claim-icon">✦</span><b>Airdrop</b><small>Durumu kontrol et</small></button>
+              <a class="quick-action" href="https://sepolia.etherscan.io/address/0xba2B340C4E0489B656ae4cF81bd8758579f2B1d5#code" target="_blank" rel="noreferrer"><span class="quick-icon explorer-icon">⌁</span><b>Explorer</b><small>Kontratı incele</small></a>
+            </div>
+
+            <section class="section-block">
+              <div class="section-title"><div><p class="eyebrow">DAĞITIM PROGRAMI</p><h3>Airdrop takvimi</h3></div><button class="link-button" data-go="claim" type="button">Detaylar <span>→</span></button></div>
+              <article class="distribution-card">
+                <div class="distribution-header"><span id="airdropLabel">Aylık dağıtım</span><strong id="airdropMonth">— / 12</strong></div>
+                <div class="progress-track"><i id="airdropProgress"></i></div>
+                <div class="distribution-meta"><span>Her ayın <b>15'i</b></span><span id="vaultBalance">Kasa yükleniyor…</span></div>
+              </article>
+            </section>
+
+            <section class="asset-row">
+              <div class="asset-icon eth-icon">◆</div>
+              <div><b>Sepolia ETH</b><small>İşlem ücretleri için test bakiyesi</small></div>
+              <strong id="ethBalance">— ETH</strong>
+            </section>
+          </section>
+
+          <section id="claimView" class="view" aria-labelledby="claimTitle">
+            <div class="view-heading compact-heading"><button class="back-button" data-go="dashboard" type="button">‹</button><div><p class="eyebrow">ISD DISTRIBUTION</p><h2 id="claimTitle">Airdrop merkezi</h2></div></div>
+
+            <article id="eligibilityCard" class="eligibility-card">
+              <div class="eligibility-icon">✦</div>
+              <p class="eyebrow">UYGUNLUK DURUMU</p>
+              <h3 id="eligibilityTitle">Kontrol ediliyor…</h3>
+              <p id="eligibilityCopy">Cüzdanın dağıtım listesiyle doğrulanıyor.</p>
+              <span id="eligibilityBadge" class="eligibility-badge">SORGULANIYOR</span>
+            </article>
+
+            <article class="claim-card glass-card">
+              <div class="claim-card-row"><span>Bu ayın havuzu</span><strong>50.000 ISD</strong></div>
+              <div class="claim-card-row"><span>Dağıtım günü</span><strong>Her ayın 15'i</strong></div>
+              <div class="claim-divider"></div>
+              <p id="claimFlowNote">Mevcut kasada dağıtım, yetkili hesap tarafından başlatılır ve uygun cüzdanlara otomatik olarak gönderilir.</p>
+              <button id="claimButton" class="button button-primary button-full" type="button" disabled>Dağıtım durumunu bekle</button>
+              <p id="claimStatus" class="transaction-note"></p>
+            </article>
+
+            <section class="section-block claim-explainer">
+              <p class="eyebrow">NASIL ÇALIŞIR?</p>
+              <div class="airdrop-steps">
+                <div><span>01</span><p>Cüzdanın whitelist içinde onaylanır.</p></div>
+                <div><span>02</span><p>Ayın 15'inde yetkili hesap turu başlatır.</p></div>
+                <div><span>03</span><p>ISD, kasadan doğrudan cüzdanına ulaşır.</p></div>
+              </div>
+            </section>
+          </section>
+
+          <section id="transferView" class="view" aria-labelledby="transferTitle">
+            <div class="view-heading compact-heading"><button class="back-button" data-go="dashboard" type="button">‹</button><div><p class="eyebrow">ISD TRANSFER</p><h2 id="transferTitle">ISD gönder</h2></div></div>
+            <p class="form-lead">Sepolia üzerinde başka bir cüzdana ISD token gönder.</p>
+
+            <form id="transferForm" class="transfer-form" novalidate>
+              <label for="recipientInput">Alıcı cüzdan adresi</label>
+              <div class="input-shell"><input id="recipientInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x…" /><button id="pasteButton" class="input-action" type="button">Yapıştır</button></div>
+              <label for="amountInput">Gönderilecek miktar</label>
+              <div class="amount-shell"><input id="amountInput" type="number" min="1" step="1" inputmode="numeric" placeholder="0" /><span>ISD</span><button id="maxButton" class="input-action" type="button">MAX</button></div>
+              <p id="amountHint" class="field-hint">ISD bölünemez; yalnızca tam sayı girebilirsin.</p>
+
+              <article id="feePreview" class="fee-preview"><div><span>Alıcıya ulaşacak</span><strong>— ISD</strong></div><div><span>Protokol ücreti</span><strong>— ISD</strong></div><p>İki müşteri cüzdanı arasındaki transferlerde %10 işlem ücreti uygulanır.</p></article>
+              <button id="sendButton" class="button button-primary button-full" type="submit" disabled>Transferi onayla <span class="button-arrow">→</span></button>
+              <p id="transferStatus" class="transaction-note"></p>
+            </form>
+
+            <article class="security-note"><span>⌁</span><p><b>Doğrudan zincir üstü işlem.</b> İşlemi imzalamadan önce alıcı adresini daima kontrol et.</p></article>
+          </section>
+
+          <section id="activityView" class="view" aria-labelledby="activityTitle">
+            <div class="view-heading"><p class="eyebrow">ON-CHAIN ACTIVITY</p><h2 id="activityTitle">İşlem geçmişi</h2></div>
+            <div class="activity-filter" role="tablist" aria-label="İşlem filtresi"><button class="is-selected" type="button" data-filter="all">Tümü</button><button type="button" data-filter="airdrop">Airdrop</button><button type="button" data-filter="transfer">Transfer</button></div>
+            <div id="activityList" class="activity-list"><div class="loading-activity"><span></span> Zincir üstü hareketler yükleniyor…</div></div>
+            <button id="loadActivityButton" class="load-button" type="button">Yenile</button>
+          </section>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Ana menü">
+          <button class="nav-item is-current" type="button" data-go="dashboard"><span>⌂</span><b>Panel</b></button>
+          <button class="nav-item" type="button" data-go="claim"><span>✦</span><b>Airdrop</b></button>
+          <button class="nav-item nav-send" type="button" data-go="transfer"><span>↗</span><b>Gönder</b></button>
+          <button class="nav-item" type="button" data-go="activity"><span>◴</span><b>Geçmiş</b></button>
+        </nav>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="/mobile-app.bundle.js?v=6"></script>
+  </body>
+</html>

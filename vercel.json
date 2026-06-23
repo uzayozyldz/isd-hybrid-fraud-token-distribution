@@ -1,0 +1,7 @@
+{
+  "buildCommand": "npm run mobile:build",
+  "outputDirectory": "web3",
+  "rewrites": [
+    { "source": "/", "destination": "/wallet.html" }
+  ]
+}

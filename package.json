@@ -1,0 +1,43 @@
+{
+  "name": "isd-token-airdrop-fraud-project",
+  "version": "1.0.0",
+  "description": "ISD ERC20 token, monthly airdrop vault, and Web2 in-memory fraud detection simulation.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:hardhat": "hardhat run scripts/deploy.ts",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "deploy:polygon-amoy": "hardhat run scripts/deploy.ts --network polygonAmoy",
+    "verify:sepolia": "hardhat run scripts/verify.ts --network sepolia",
+    "verify:polygon-amoy": "hardhat run scripts/verify.ts --network polygonAmoy",
+    "wallet:ui": "npm run mobile:app",
+    "mobile:build": "esbuild web3/mobile-app.js --bundle --format=esm --target=es2020 --outfile=web3/mobile-app.bundle.js",
+    "mobile:app": "npm run mobile:build && node web3/server.mjs",
+    "fraud:demo": "tsx web2/fraud-detection-demo.ts"
+  },
+  "keywords": [
+    "erc20",
+    "solidity",
+    "airdrop",
+    "fraud-detection",
+    "redis"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "@types/node": "^24.0.0",
+    "hardhat": "^2.28.6",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "@walletconnect/ethereum-provider": "^2.23.9",
+    "dotenv": "^16.5.0",
+    "esbuild": "^0.28.1"
+  }
+}
